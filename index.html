@@ -51,13 +51,42 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .btn.pri{background:var(--blue);color:var(--blueink);border-color:var(--blue)}
 .btn.danger{color:var(--danger)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#lib{background:var(--bar);overflow:auto}
-.libhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px max(16px,4vw);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bar);z-index:2}
+#lib{background:var(--bar);overflow:hidden}
+.libhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px max(16px,3vw) 14px 12px;border-bottom:1px solid var(--line);background:var(--bar);z-index:2}
+.libbody{flex:1;min-height:0;display:flex;position:relative}
+#side{width:300px;flex:none;border-right:1px solid var(--line);overflow:auto;padding:10px 10px 48px;display:flex;flex-direction:column;gap:2px;background:var(--bar)}
+#lib.noside #side{display:none}
+.shelfw{flex:1;overflow:auto;background:var(--bar)}
+.shelfhd{display:flex;align-items:baseline;gap:12px;padding:22px max(16px,4vw) 0;flex-wrap:wrap}
+.shelfhd h2{margin:0;font:700 36px/1 Caveat,cursive}
+.shelfhd span{color:var(--mute);font-size:14px}
+.sideh{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute);padding:14px 4px 4px 12px;letter-spacing:.03em}
+.fi{display:flex;align-items:center;gap:10px;min-height:48px;padding:2px 2px 2px 8px;border-radius:12px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+.fi:hover{background:var(--hov)}
+.fi.on{background:var(--hov);box-shadow:inset 3px 0 0 var(--blue)}
+.fi.on .n{font-weight:600}
+.fi.drop{background:var(--hov);box-shadow:inset 0 0 0 2px var(--blue)}
+.fic{width:32px;height:32px;border-radius:9px;background:var(--fc);color:var(--ft,#fff);display:grid;place-items:center;flex:none}
+.fic svg.i{width:19px;height:19px}
+.fi .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi .c{color:var(--mute);font-size:13px;padding:0 6px;flex:none}
+.fi .ib{width:40px;height:40px}
+.scrim{display:none}
+.fchip{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
+.fchip i{width:9px;height:9px;border-radius:3px;background:var(--fc);display:inline-block}
+.icos{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.ico{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bar);display:grid;place-items:center;cursor:pointer;padding:0}
+.ico.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;width:92px;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;background:var(--c);box-shadow:0 16px 30px -10px rgba(0,0,0,.65);opacity:.94;padding:10px 6px 0 16px}
+.ghost span{display:block;background:#fff;color:#1b1c20;border-radius:3px;padding:3px 5px;font:700 16px/1 Caveat,cursive;overflow:hidden;max-height:60%}
+.cover.dragging{opacity:.35}
+@media(max-width:899px){#side{position:absolute;left:0;top:0;bottom:0;z-index:6;width:min(310px,86vw);transform:translateX(-104%);transition:transform .2s;box-shadow:14px 0 30px -24px rgba(0,0,0,.6)}
+  #lib.drawer #side{transform:none}#lib.dnd #side{transition:none}#lib.drawer .scrim{display:block;position:absolute;inset:0;background:rgba(10,12,16,.38);z-index:5}#lib.noside #side{display:flex}}
 .brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
 .brand h1{font:700 44px/1 Caveat,cursive;margin:0;color:var(--blue)}
 .sync{font-size:13px;color:var(--mute)}
 .libact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 24px;padding:28px max(16px,4vw) 64px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 24px;padding:20px max(16px,4vw) 64px}
 .cover{display:block;width:100%;aspect-ratio:3/4;border:0;padding:0;border-radius:5px 12px 12px 5px;background:var(--c);position:relative;cursor:pointer;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.14),0 12px 22px -14px rgba(0,0,0,.6)}
 .cover .spine{position:absolute;left:0;top:0;bottom:0;width:14px;background:rgba(0,0,0,.2)}
 .cover .lbl{position:absolute;left:26px;right:14px;top:13%;background:#fff;color:#1b1c20;border-radius:4px;padding:6px 9px;font:700 23px/1.02 Caveat,cursive;text-align:left;overflow-wrap:anywhere;max-height:48%;overflow:hidden}
@@ -170,6 +199,7 @@ textarea.q{width:100%;min-height:86px;border-radius:12px;border:1px solid var(--
 <body>
 <section id="lib" class="view">
   <header class="libhead">
+    <button class="ib" id="bSide" aria-label="Ordner ein- oder ausblenden" aria-controls="side"><i data-ic="side"></i></button>
     <div class="brand"><h1>Kladde</h1><span class="sync" id="sync">Lade…</span></div>
     <div class="libact">
       <button class="btn pri" id="bNew"><i data-ic="plus"></i><span>Neues Heft</span></button>
@@ -177,7 +207,14 @@ textarea.q{width:100%;min-height:86px;border-radius:12px;border:1px solid var(--
       <button class="ib" id="bSet" aria-label="Einstellungen"><i data-ic="gear"></i></button>
     </div>
   </header>
-  <div class="shelf" id="shelf"><div class="empty">Hefte werden geladen…</div></div>
+  <div class="libbody">
+    <nav id="side" aria-label="Ordner"></nav>
+    <div class="scrim" id="scrim"></div>
+    <div class="shelfw" id="shelfw">
+      <div class="shelfhd"><h2 id="fTitle">Alle Hefte</h2><span id="fCount"></span></div>
+      <div class="shelf" id="shelf"><div class="empty">Hefte werden geladen…</div></div>
+    </div>
+  </div>
 </section>
 
 <section id="ed" class="view" hidden>
@@ -254,7 +291,16 @@ shape:'M3.5 13.5h7v7h-7zM17 10.5a3.8 3.8 0 100-7.6 3.8 3.8 0 000 7.6zM13.5 20.5l
 trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',copy:'M8 8h12v12H8zM16 8V4H4v12h4',
 close:'M6 6l12 12M18 6L6 18',up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',
 more:'M5 11a1 1 0 110 2 1 1 0 010-2zM12 11a1 1 0 110 2 1 1 0 010-2zM19 11a1 1 0 110 2 1 1 0 010-2z',
-doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',chev:'M6 9l6 6 6-6'};
+doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',chev:'M6 9l6 6 6-6',
+side:'M4 5h16v14H4zM9.5 5v14',all:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',inbox:'M4 13l2.5-8h11l2.5 8v6H4zM4 13h5l1 2h4l1-2h5',
+folder:'M3 6.5A1.5 1.5 0 014.5 5H9l2 2h8.5A1.5 1.5 0 0121 8.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5z',
+book:'M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z',
+calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',bolt:'M13 3L5 14h6l-1 7 8-11h-6z',
+globe:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9M12 3C9.5 5.7 8.5 8.7 8.5 12s1 6.3 3.5 9',
+chat:'M4 5h16v11H9l-5 4z',case:'M3 8h18v11H3zM9 8V5h6v3M3 13h18',chart:'M4 4v16h16M8 16v-4M12 16V8M16 16v-6',
+flask:'M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.5 15h9',scale:'M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z',
+star:'M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z',home:'M4 11l8-7 8 7v9H4zM10 20v-5h4v5'};
+const FICONS=['folder','book','pen','calc','chart','case','bolt','globe','chat','scale','flask','star','home','doc'];
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 document.querySelectorAll('i[data-ic]').forEach(e=>{e.outerHTML=ic(e.dataset.ic)});
 
@@ -380,7 +426,7 @@ async function loadPage(nbId,pid){const h=await dget(pgPath(nbId,pid));if(!h)ret
   return{id:pid,paper:h.paper||'blank',w:+h.w||PW,h:+h.h||PH,bg:h.bg&&h.bg.ref?{ref:String(h.bg.ref)}:null,items:Array.isArray(h.items)?h.items:[],strokes:st.map(decS),_parts:h.parts||1,rev:h.rev||''}}
 function delPageDocs(nbId,pid,n){return W(async()=>{for(let i=0;i<Math.max(1,n);i++)await ddel(pgPath(nbId,pid)+(i?'~'+i:''))})}
 const newPage=(paper,w=PW,h=PH)=>({id:uid(),paper,w,h,bg:null,items:[],strokes:[],_parts:0});
-const serNb=nb=>({kind:'nb',rev:nb._rev||nb.rev||'',id:nb.id,title:nb.title,color:nb.color,paper:nb.paper,pages:nb.pages.slice(),created:nb.created,updated:nb.updated,thumb:nb.thumb||''});
+const serNb=nb=>({kind:'nb',rev:nb._rev||nb.rev||'',id:nb.id,title:nb.title,color:nb.color,paper:nb.paper,folder:nb.folder||'',pages:nb.pages.slice(),created:nb.created,updated:nb.updated,thumb:nb.thumb||''});
 
 /* save scheduling */
 const dirty=new Set();let metaDirty=false,saveT=0;
@@ -393,15 +439,15 @@ async function flush(){clearTimeout(saveT);saveT=0;const nb=S.nb;if(!nb)return;c
     await W(async()=>{const cur=await dget(nbPath(nb.id));if(cur&&cur.rev&&cur.rev!==nb._rev)await mergeMeta(nb,cur)});
     if(S.nb!==nb)return;
     if(ids.includes(nb.pages[0]))nb.thumb=makeThumb();
-    nb._pend=uid();const m=serNb(nb);m.rev=nb._pend;await W(()=>dset(nbPath(nb.id),m));nb._rev=m.rev;nb._pend=null;nb._bp=new Set(m.pages);nb._bt=m.title;nb._bc=m.color;
+    nb._pend=uid();const m=serNb(nb);m.rev=nb._pend;await W(()=>dset(nbPath(nb.id),m));nb._rev=m.rev;nb._pend=null;nb._bp=new Set(m.pages);nb._bt=m.title;nb._bc=m.color;nb._bf=m.folder;
     const i=NBS.findIndex(n=>n.id===nb.id);if(i>=0)NBS[i]=m;else NBS.unshift(m);
     if(!dirty.size&&!metaDirty&&S.nb===nb)setSave(savedMsg())}
   catch(e){console.error('save',e);ids.forEach(i=>dirty.add(i));metaDirty=true;setSave(e&&e.code==='quota_exceeded'?'Speicher voll – nicht gespeichert':'Nicht gespeichert – neuer Versuch…',true);if(e&&e.code==='quota_exceeded')toast('Speicher ist voll. Lösche alte Hefte oder Bilder.',5000);saveT=setTimeout(flush,8000)}}
 async function mergeMeta(nb,R){const bp=nb._bp||new Set(),loc=nb.pages.slice(),rp=Array.isArray(R.pages)?R.pages.map(String):[];
   let res=rp.filter(id=>!(bp.has(id)&&!loc.includes(id)));
   loc.forEach((id,i)=>{if(!rp.includes(id)&&!bp.has(id)){const j=i?res.indexOf(loc[i-1]):-1;res.splice(j+1,0,id)}});
-  if(nb.title===nb._bt&&R.title)nb.title=String(R.title).slice(0,60);if(nb.color===nb._bc)nb.color=safeCol(R.color);
-  nb._rev=R.rev;nb._bp=new Set(rp);nb._bt=R.title;nb._bc=R.color;
+  if(nb.title===nb._bt&&R.title)nb.title=String(R.title).slice(0,60);if(nb.color===nb._bc)nb.color=safeCol(R.color);if((nb.folder||'')===(nb._bf||''))nb.folder=fid(R.folder);
+  nb._rev=R.rev;nb._bp=new Set(rp);nb._bt=R.title;nb._bc=R.color;nb._bf=fid(R.folder);
   const need=res.filter(id=>!S.byId.has(id)),got=await Promise.all(need.map(id=>loadPage(nb.id,id).catch(()=>null)));
   if(S.nb!==nb)return;got.forEach(p=>{if(p){p._rev=p.rev;setBase(p);S.byId.set(p.id,p)}});res=res.filter(id=>S.byId.has(id));
   if(res.join()!==rp.join())metaDirty=true;
@@ -490,29 +536,102 @@ function drawOnBase(pg,s){const cv=pg.el&&pg.el.cv;if(!pg.vis||!cv||cv.width<4||
 
 /* ---------- library ---------- */
 let NBS=[];
+/* folders: one doc <base>/folders = {kind:'fold',rev,seeded,list:[{id,name,color,icon}]}; each notebook meta carries folder:'' or a folder id.
+   Migration: notebooks saved before folders existed have no folder field and simply count as "Ohne Ordner"; nothing is rewritten. */
+const fid=f=>/^[a-z0-9]{4,40}$/.test(String(f||''))?String(f):'';
+const FP=()=>ST.base+'/folders';
+const SEED=['BFK-W_Leuz','BFK_Weins','WI_KOMP','BFK-PKL_RAT','BFK-PKL_WAL','BFK-ELekt_BERG','BFKW Kinzler','Deutsch','GGK','englisch'];
+const SEEDIC=['case','book','chart','calc','case','bolt','case','pen','scale','globe'];
+const FIL={folder:'Ordner',book:'Buch',pen:'Stift',calc:'Rechner',chart:'Diagramm',case:'Tasche',bolt:'Blitz',globe:'Globus',chat:'Sprechblase',scale:'Waage',flask:'Kolben',star:'Stern',home:'Haus',doc:'Blatt'};
+let FOLD={kind:'fold',rev:'',seeded:0,list:[]};
+const sanF=f=>f&&fid(f.id)&&typeof f.name==='string'?{id:String(f.id),name:f.name.slice(0,40)||'Ordner',color:safeCol(f.color),icon:FICONS.includes(f.icon)?f.icon:'folder'}:null;
+function sanFold(d){const o={kind:'fold',rev:String(d&&d.rev||''),seeded:d&&d.seeded?1:0,list:[]},seen=new Set();for(const f of Array.isArray(d&&d.list)?d.list:[]){const s=sanF(f);if(s&&!seen.has(s.id)){seen.add(s.id);o.list.push(s)}}return o}
+/* read-modify-write on the fresh doc, so a change from another device is not overwritten */
+function foldSave(mut){return W(async()=>{const cur=sanFold(await dget(FP()));mut(cur);cur.rev=uid();await dset(FP(),cur);FOLD=cur;return cur})}
+async function loadFolders(){try{FOLD=sanFold(await dget(FP()))}catch(e){console.warn('folders',e)}
+  if(!FOLD.seeded){try{await foldSave(d=>{if(d.seeded)return;SEED.forEach((name,i)=>{const id='seed'+String(i+1).padStart(2,'0');if(!d.list.some(f=>f.id===id||f.name===name))d.list.push({id,name,color:COV[i%COV.length],icon:SEEDIC[i]})});d.seeded=1})}catch(e){console.warn('seed',e)}}
+  if(ST.kind==='db'){try{ST.db.doc(FP()).onSnapshot(s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const d=sanFold(s.data());if(d.rev&&d.rev!==FOLD.rev){FOLD=d;if(S.view==='lib')renderShelf()}},()=>{})}catch(e){}}}
+let FSEL=lsGet('kladde.fsel')||'all';/* 'all' | 'none' | folder id */
+const curF=()=>FSEL==='all'||FSEL==='none'?'':FSEL;
+const fOf=n=>{const f=fid(n&&n.folder);return f&&FOLD.list.some(x=>x.id===f)?f:''};
+const wideMQ=matchMedia('(min-width:900px)');
+function sideState(){const L=$('#lib'),w=wideMQ.matches;L.classList.toggle('noside',w&&!!SET.sideOff);L.classList.toggle('drawer',!w&&!!S.drawer);$('#bSide').setAttribute('aria-expanded',String(w?!SET.sideOff:!!S.drawer))}
+wideMQ.addEventListener('change',()=>{S.drawer=false;sideState()});
+$('#bSide').onclick=()=>{if(wideMQ.matches){SET.sideOff=!SET.sideOff;lsSet('kladde.set',SET)}else S.drawer=!S.drawer;sideState()};
+$('#scrim').onclick=()=>{S.drawer=false;sideState()};
+const fBadge=f=>`<span class="fic" style="--fc:${safeCol(f.color)};--ft:${lum(f.color)>.62?'#1b1c20':'#fff'}">${ic(f.icon)}</span>`;
+function renderSide(){const cnt=id=>NBS.filter(n=>fOf(n)===id).length;
+  const row=(sel,drop,badge,name,c,menu)=>`<div class="fi${FSEL===sel?' on':''}" data-sel="${esc(sel)}"${drop!=null?` data-drop="${esc(drop)}"`:''} role="button" tabindex="0"${FSEL===sel?' aria-current="true"':''}>${badge}<span class="n">${esc(name)}</span><span class="c">${c}</span>${menu?`<button class="ib" data-fmenu="${esc(sel)}" aria-label="Ordner ${esc(name)} bearbeiten">${ic('more')}</button>`:''}</div>`;
+  const plain=n=>`<span class="fic" style="--fc:var(--hov);--ft:var(--ink)">${ic(n)}</span>`;
+  $('#side').innerHTML=row('all',null,plain('all'),'Alle Hefte',NBS.length)+row('none','',plain('inbox'),'Ohne Ordner',cnt(''))+
+    `<div class="sideh"><span>ORDNER</span><button class="ib" id="fNew" aria-label="Neuer Ordner">${ic('plus')}</button></div>`+
+    FOLD.list.map(f=>row(f.id,f.id,fBadge(f),f.name,cnt(f.id),true)).join('')+
+    (FOLD.list.length?'':'<p class="note" style="padding:4px 12px">Noch keine Ordner. Tipp auf +.</p>')}
 async function refreshShelf(){try{NBS=await dlistNb()}catch(e){console.error(e);toast('Hefte konnten nicht geladen werden.');NBS=[]}renderShelf()}
-function renderShelf(){const el=$('#shelf');NBS.sort((a,b)=>(b.updated||0)-(a.updated||0));
-  if(!NBS.length){el.innerHTML=`<div class="empty"><b>Noch kein Heft</b><span>Leg ein Heft an oder importiere ein PDF. Schreib mit dem Stift, frag Claude mit dem Lasso.</span><button class="btn pri" id="eNew">${ic('plus')}Erstes Heft anlegen</button></div>`;$('#eNew').onclick=newNb;return}
-  el.innerHTML=NBS.map(n=>{const np=(n.pages||[]).length;return`<article><button class="cover" style="--c:${safeCol(n.color)}" data-open="${esc(n.id)}" aria-label="${esc(n.title)} öffnen"><span class="spine"></span><span class="lbl">${esc(n.title)}</span>${typeof n.thumb==='string'&&n.thumb.startsWith('data:image/')?`<img alt="" src="${esc(n.thumb)}">`:''}</button><div class="meta"><div><b>${esc(n.title)}</b><span>${np} ${np===1?'Seite':'Seiten'} · ${esc(fmtDate(n.updated))}</span></div><button class="ib" data-menu="${esc(n.id)}" aria-label="Optionen für ${esc(n.title)}">${ic('more')}</button></div></article>`}).join('')}
-$('#shelf').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){location.hash='h-'+o.dataset.open;return}const m=e.target.closest('[data-menu]');if(m)nbMenu(m.dataset.menu)});
+function renderShelf(){if(FSEL!=='all'&&FSEL!=='none'&&!FOLD.list.some(f=>f.id===FSEL))FSEL='all';
+  renderSide();sideState();const el=$('#shelf');NBS.sort((a,b)=>(b.updated||0)-(a.updated||0));
+  const F=FOLD.list.find(f=>f.id===FSEL),list=FSEL==='all'?NBS:NBS.filter(n=>fOf(n)===(F?F.id:''));
+  $('#fTitle').textContent=F?F.name:FSEL==='none'?'Ohne Ordner':'Alle Hefte';$('#fCount').textContent=list.length?`${list.length} ${list.length===1?'Heft':'Hefte'}`:'';
+  if(!list.length){el.innerHTML=NBS.length?`<div class="empty"><b>Hier ist noch kein Heft</b><span>Leg hier ein Heft an. Oder zieh ein Heft auf diesen Ordner, oder wähle den Ordner im Menü ⋯ des Hefts.</span><button class="btn pri" id="eNew">${ic('plus')}Heft anlegen</button></div>`
+      :`<div class="empty"><b>Noch kein Heft</b><span>Leg ein Heft an oder importiere ein PDF. Schreib mit dem Stift, frag Claude mit dem Lasso.</span><button class="btn pri" id="eNew">${ic('plus')}Erstes Heft anlegen</button></div>`;$('#eNew').onclick=newNb;return}
+  el.innerHTML=list.map(n=>{const np=(n.pages||[]).length,fo=FSEL==='all'?FOLD.list.find(f=>f.id===fOf(n)):null;return`<article><button class="cover" style="--c:${safeCol(n.color)}" data-open="${esc(n.id)}" aria-label="${esc(n.title)} öffnen"><span class="spine"></span><span class="lbl">${esc(n.title)}</span>${typeof n.thumb==='string'&&n.thumb.startsWith('data:image/')?`<img alt="" draggable="false" src="${esc(n.thumb)}">`:''}</button><div class="meta"><div><b>${esc(n.title)}</b>${fo?`<span class="fchip"><i style="--fc:${safeCol(fo.color)}"></i>${esc(fo.name)}</span><br>`:''}<span>${np} ${np===1?'Seite':'Seiten'} · ${esc(fmtDate(n.updated))}</span></div><button class="ib" data-menu="${esc(n.id)}" aria-label="Optionen für ${esc(n.title)}">${ic('more')}</button></div></article>`}).join('')}
+$('#shelf').addEventListener('click',e=>{if(Date.now()-dragEnd<400)return;const o=e.target.closest('[data-open]');if(o){location.hash='h-'+o.dataset.open;return}const m=e.target.closest('[data-menu]');if(m)nbMenu(m.dataset.menu)});
+$('#side').addEventListener('click',e=>{if(Date.now()-dragEnd<400)return;const m=e.target.closest('[data-fmenu]');if(m){folderMenu(m.dataset.fmenu);return}if(e.target.closest('#fNew')){newFolder();return}
+  const r=e.target.closest('[data-sel]');if(r){FSEL=r.dataset.sel;lsSet('kladde.fsel',FSEL);S.drawer=false;renderShelf();$('#shelfw').scrollTop=0}});
+$('#side').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-sel]')){e.preventDefault();e.target.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.view==='lib'&&S.drawer&&$('#dlg').hidden){S.drawer=false;sideState()}});
+function folderForm(o){const box=document.createElement('div');box.className='form';
+  box.innerHTML=`<label class="lab" for="fName">Name</label><input type="text" id="fName" maxlength="40" autocomplete="off"><div class="lab">Farbe</div><div class="cols">${COV.map(c=>`<button type="button" class="sw big" data-c="${c}" style="--sw:${c}" aria-label="Farbe ${c}"></button>`).join('')}</div><div class="lab">Symbol</div><div class="icos">${FICONS.map(k=>`<button type="button" class="ico" data-icon="${k}" aria-label="Symbol ${FIL[k]}">${ic(k)}</button>`).join('')}</div>${o.del?'<p class="note">Beim Löschen bleiben die Hefte erhalten. Sie kommen nach „Ohne Ordner“.</p>':''}`;
+  const inp=$('#fName',box);inp.value=o.name;let col=o.color,icn=o.icon;
+  const upd=()=>{box.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===col));box.querySelectorAll('[data-icon]').forEach(b=>b.classList.toggle('on',b.dataset.icon===icn))};
+  box.onclick=e=>{const b=e.target.closest('[data-c],[data-icon]');if(!b)return;if(b.dataset.c)col=b.dataset.c;if(b.dataset.icon)icn=b.dataset.icon;upd()};upd();
+  const acts=[];if(o.del)acts.push({label:'Löschen',val:'del',danger:true});acts.push({label:'Abbrechen',val:null},{label:o.ok,pri:true,val:()=>({name:inp.value.trim().slice(0,40)||o.name,color:col,icon:icn})});
+  return dialog(o.title,box,acts)}
+async function newFolder(){const k=FOLD.list.length,r=await folderForm({title:'Neuer Ordner',name:'Ordner '+(k+1),color:COV[k%COV.length],icon:'folder',ok:'Anlegen'});if(!r)return;const id=uid();
+  try{await foldSave(d=>{d.list.push({id,...r})});FSEL=id;lsSet('kladde.fsel',FSEL);S.drawer=false;renderShelf();toast(`Ordner „${r.name}“ angelegt`)}catch(e){console.error(e);toast('Ordner konnte nicht gespeichert werden.')}}
+async function folderMenu(id){const f=FOLD.list.find(x=>x.id===id);if(!f)return;const r=await folderForm({title:'Ordner bearbeiten',name:f.name,color:f.color,icon:f.icon,ok:'Speichern',del:true});if(!r)return;
+  if(r==='del'){const inside=NBS.filter(n=>fOf(n)===id),k=inside.length;
+    if(!await confirmDlg('Ordner löschen?',`„${f.name}“ wird gelöscht. `+(k?(k===1?'Das Heft darin bleibt erhalten und kommt':`Die ${k} Hefte darin bleiben erhalten und kommen`)+' nach „Ohne Ordner“.':'Er ist leer.')))return;
+    try{await foldSave(d=>{d.list=d.list.filter(x=>x.id!==id)});for(const n of inside)await moveNb(n.id,'',true);if(FSEL===id){FSEL='all';lsSet('kladde.fsel',FSEL)}renderShelf();toast('Ordner gelöscht')}catch(e){console.error(e);toast('Nicht gespeichert')}return}
+  try{await foldSave(d=>{const x=d.list.find(y=>y.id===id);if(x)Object.assign(x,r)});renderShelf()}catch(e){console.error(e);toast('Nicht gespeichert')}}
+async function moveNb(id,f,quiet){const n=NBS.find(x=>x.id===id);if(!n)return;f=fid(f);if(!quiet&&fOf(n)===f)return;n.folder=f;if(!quiet)renderShelf();
+  try{await W(async()=>{const cur=await dget(nbPath(id));if(!cur)return;cur.folder=f;cur.rev=uid();await dset(nbPath(id),cur);Object.assign(n,cur)});
+    if(!quiet){const F=FOLD.list.find(x=>x.id===f);toast(`„${n.title}“ → ${F?F.name:'Ohne Ordner'}`)}}catch(e){console.error(e);toast('Nicht gespeichert')}}
+/* drag a cover onto a folder: mouse/pen after a short move, finger after a long press */
+let dg=null,dragEnd=0;
+$('#shelf').addEventListener('contextmenu',e=>{if(e.target.closest('.cover'))e.preventDefault()});
+$('#shelf').addEventListener('pointerdown',e=>{const c=e.target.closest('.cover');if(!c||e.button>0||dg)return;dg={id:c.dataset.open,el:c,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch',on:false,pid:e.pointerId};
+  if(dg.touch){const d=dg;d.t=setTimeout(()=>{if(dg===d)startDrag(d.x,d.y)},420)}});
+function startDrag(x,y){const n=NBS.find(v=>v.id===dg.id);if(!n){dg=null;return}dg.on=true;dg.el.classList.add('dragging');$('#lib').classList.add('dnd');
+  const g=document.createElement('div');g.className='ghost';g.style.setProperty('--c',safeCol(n.color));g.innerHTML=`<span>${esc(n.title)}</span>`;document.body.append(g);dg.g=g;
+  if(!wideMQ.matches&&!S.drawer){S.drawer=true;dg.auto=true;sideState()}else if(wideMQ.matches&&SET.sideOff){SET.sideOff=false;dg.autoW=true;sideState()}
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}moveDrag(x,y);toast('Auf einen Ordner ziehen',1800)}
+function moveDrag(x,y){dg.g.style.transform=`translate(${x-46}px,${y-70}px) rotate(-4deg)`;const t=document.elementFromPoint(x,y),d=t&&t.closest('[data-drop]');if(dg.over!==d){if(dg.over)dg.over.classList.remove('drop');if(d)d.classList.add('drop');dg.over=d}}
+function endDrag(drop,x,y){const d=dg;if(!d)return;if(d.on&&drop&&x!=null)moveDrag(x,y);dg=null;clearTimeout(d.t);if(!d.on)return;$('#lib').classList.remove('dnd');dragEnd=Date.now();d.el.classList.remove('dragging');d.g.remove();if(d.over)d.over.classList.remove('drop');
+  if(d.auto)S.drawer=false;if(d.autoW)SET.sideOff=true;sideState();hideToast();if(drop&&d.over)moveNb(d.id,d.over.dataset.drop)}
+addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.pid)return;if(!dg.on){const d=Math.hypot(e.clientX-dg.x,e.clientY-dg.y);if(dg.touch){if(d>10){clearTimeout(dg.t);dg=null}}else if(d>8)startDrag(e.clientX,e.clientY);return}e.preventDefault();moveDrag(e.clientX,e.clientY)},{passive:false});
+addEventListener('pointerup',e=>{if(dg&&e.pointerId===dg.pid)endDrag(true,e.clientX,e.clientY)});
+addEventListener('pointercancel',e=>{if(dg&&e.pointerId===dg.pid)endDrag(false)});
+document.addEventListener('touchmove',e=>{if(dg&&dg.on&&e.cancelable)e.preventDefault()},{passive:false});
 function nbForm(o){const box=document.createElement('div');box.className='form';
-  box.innerHTML=`<label class="lab" for="fName">Titel</label><input type="text" id="fName" maxlength="60" autocomplete="off"><div class="lab">Farbe</div><div class="cols">${COV.map(c=>`<button type="button" class="sw big" data-c="${c}" style="--sw:${c}" aria-label="Farbe ${c}"></button>`).join('')}</div>${o.paper?`<div class="lab">Papier</div><div class="papers">${PAPERS.map(([k,l])=>`<button type="button" class="pap" data-p="${k}"><i class="pp-${k}"></i>${l}</button>`).join('')}</div>`:''}`;
+  box.innerHTML=`<label class="lab" for="fName">Titel</label><input type="text" id="fName" maxlength="60" autocomplete="off">${o.folder!=null?`<label class="lab" for="fFold">Ordner</label><select id="fFold"><option value="">Ohne Ordner</option>${FOLD.list.map(f=>`<option value="${esc(f.id)}"${f.id===o.folder?' selected':''}>${esc(f.name)}</option>`).join('')}</select>`:''}<div class="lab">Farbe</div><div class="cols">${COV.map(c=>`<button type="button" class="sw big" data-c="${c}" style="--sw:${c}" aria-label="Farbe ${c}"></button>`).join('')}</div>${o.paper?`<div class="lab">Papier</div><div class="papers">${PAPERS.map(([k,l])=>`<button type="button" class="pap" data-p="${k}"><i class="pp-${k}"></i>${l}</button>`).join('')}</div>`:''}`;
   const inp=$('#fName',box);inp.value=o.name;let col=o.color,pap=o.paper;
   const upd=()=>{box.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===col));box.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===pap))};
   box.onclick=e=>{const b=e.target.closest('[data-c],[data-p]');if(!b)return;if(b.dataset.c)col=b.dataset.c;if(b.dataset.p)pap=b.dataset.p;upd()};upd();
-  const acts=[];if(o.del)acts.push({label:'Löschen',val:'del',danger:true});acts.push({label:'Abbrechen',val:null},{label:o.ok,pri:true,val:()=>({name:inp.value.trim().slice(0,60)||o.name,color:col,paper:pap})});
+  const acts=[];if(o.del)acts.push({label:'Löschen',val:'del',danger:true});acts.push({label:'Abbrechen',val:null},{label:o.ok,pri:true,val:()=>({name:inp.value.trim().slice(0,60)||o.name,color:col,paper:pap,folder:o.folder!=null?fid($('#fFold',box).value):''})});
   return dialog(o.title,box,acts)}
-async function newNb(){const r=await nbForm({title:'Neues Heft',name:'Heft '+(NBS.length+1),color:COV[NBS.length%COV.length],paper:'lined',ok:'Anlegen'});if(!r)return;
-  const nb={id:uid(),title:r.name,color:r.color,paper:r.paper,pages:[],created:Date.now(),updated:Date.now(),thumb:''};const pg=newPage(r.paper);nb.pages=[pg.id];
+async function newNb(){const r=await nbForm({title:'Neues Heft',name:'Heft '+(NBS.length+1),color:COV[NBS.length%COV.length],paper:'lined',folder:curF(),ok:'Anlegen'});if(!r)return;
+  const nb={id:uid(),title:r.name,color:r.color,paper:r.paper,folder:r.folder,pages:[],created:Date.now(),updated:Date.now(),thumb:''};const pg=newPage(r.paper);nb.pages=[pg.id];
   try{await W(()=>savePage(nb.id,pg));await W(()=>dset(nbPath(nb.id),serNb(nb)))}catch(e){console.error(e);toast('Heft konnte nicht gespeichert werden.')}
   NBS.unshift(serNb(nb));location.hash='h-'+nb.id}
-async function nbMenu(id){const n=NBS.find(x=>x.id===id);if(!n)return;const r=await nbForm({title:'Heft bearbeiten',name:n.title,color:safeCol(n.color),ok:'Speichern',del:true});if(!r)return;
+async function nbMenu(id){const n=NBS.find(x=>x.id===id);if(!n)return;const r=await nbForm({title:'Heft bearbeiten',name:n.title,color:safeCol(n.color),folder:fOf(n),ok:'Speichern',del:true});if(!r)return;
   if(r==='del'){if(!await confirmDlg('Heft löschen?',`„${n.title}“ mit ${n.pages.length} ${n.pages.length===1?'Seite':'Seiten'} wird endgültig gelöscht.`))return;
     toast('Wird gelöscht…',0);const refs=new Set();
     for(const pid of n.pages){try{const pg=await loadPage(n.id,pid);if(pg){if(pg.bg)refs.add(pg.bg.ref);pg.items.forEach(i=>i.ref&&refs.add(i.ref));await delPageDocs(n.id,pid,pg._parts)}}catch(e){}}
     for(const ref of refs)await delBlob(ref);
     try{await W(()=>ddel(nbPath(n.id)))}catch(e){}NBS=NBS.filter(x=>x.id!==id);renderShelf();toast('Heft gelöscht');return}
-  n.title=r.name;n.color=r.color;n.updated=Date.now();renderShelf();try{await W(()=>dset(nbPath(n.id),n))}catch(e){toast('Nicht gespeichert')}}
+  n.title=r.name;n.color=r.color;n.folder=r.folder;n.updated=Date.now();renderShelf();
+  try{await W(async()=>{const cur=await dget(nbPath(n.id))||serNb(n);cur.title=n.title;cur.color=n.color;cur.folder=n.folder;cur.updated=n.updated;cur.rev=uid();await dset(nbPath(n.id),cur);Object.assign(n,cur)})}catch(e){toast('Nicht gespeichert')}}
 $('#bNew').onclick=newNb;
 $('#bPdf').onclick=()=>{S.pdfMode='new';$('#fPdf').click()};
 $('#bSet').onclick=settingsDlg;$('#eSet').onclick=settingsDlg;
@@ -529,7 +648,7 @@ async function openNb(id){S.opening=id;let meta=null;try{meta=await dget(nbPath(
   if(S.opening!==id)return;S.opening=null;
   S.pages=out.map(p=>p||newPage(S.nb.paper||'lined'));
   const fixed=S.pages.some((p,i)=>p.id!==S.nb.pages[i]);S.nb.pages=S.pages.map(p=>p.id);if(fixed)S.pages.forEach((p,i)=>{if(!out[i])dirty.add(p.id)});
-  S.pages.forEach(p=>{p._rev=p.rev;setBase(p)});S.nb._rev=meta.rev||'';S.nb._bp=new Set(S.nb.pages);S.nb._bt=S.nb.title;S.nb._bc=S.nb.color;
+  S.pages.forEach(p=>{p._rev=p.rev;setBase(p)});S.nb._rev=meta.rev||'';S.nb._bp=new Set(S.nb.pages);S.nb._bt=S.nb.title;S.nb._bc=S.nb.color;S.nb.folder=fid(S.nb.folder);S.nb._bf=S.nb.folder;
   S.byId=new Map(S.pages.map(p=>[p.id,p]));subscribe(S.nb);themeChanged();buildPages();resizeOv();sc.scrollTop=0;sc.scrollLeft=0;setSave(savedMsg());updUndo();buildTools();if(fixed)markDirty(null)}
 async function closeNb(){endTextEdit();S.sel=null;$('#pp').hidden=true;const nb=S.nb;unsubAll();if(nb){metaDirty=true;await flush()}
   S.nb=null;S.pages=[];S.byId=new Map();if(io)io.disconnect();pagesEl.innerHTML='';S.view='lib';$('#ed').hidden=true;$('#lib').hidden=false;renderShelf()}
@@ -829,14 +948,14 @@ async function importPdf(file,append){try{toast('PDF wird geladen…',0);await l
     await p.render({canvasContext:c,viewport:vp}).promise;const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));cv.width=cv.height=1;const ref=await putBlob(blob);seedImg(ref,blob);const pg=newPage('blank',PW,Math.round(PW*v1.height/v1.width));pg.bg={ref};pages.push(pg)}
   if(!pages.length)throw new Error('leer');
   if(append&&S.nb){const L=S.pages.slice(),cur=curPage();L.splice(L.indexOf(cur)+1,0,...pages);pagesOp(L,pages[0].id);toast(n+' PDF-Seiten eingefügt');return}
-  const title=file.name.replace(/\.pdf$/i,'').slice(0,60)||'PDF',nb={id:uid(),title,color:COV[(NBS.length+2)%COV.length],paper:'lined',pages:pages.map(p=>p.id),created:Date.now(),updated:Date.now(),thumb:''};
+  const title=file.name.replace(/\.pdf$/i,'').slice(0,60)||'PDF',nb={id:uid(),title,color:COV[(NBS.length+2)%COV.length],paper:'lined',folder:curF(),pages:pages.map(p=>p.id),created:Date.now(),updated:Date.now(),thumb:''};
   for(const pg of pages)await W(()=>savePage(nb.id,pg));const S0=S.pages;S.pages=pages;await ensureImgs(pages[0]);nb.thumb=makeThumb();S.pages=S0;await W(()=>dset(nbPath(nb.id),serNb(nb)));NBS.unshift(serNb(nb));hideToast();
   if(pdf.numPages>n)toast(`Nur die ersten ${n} Seiten wurden übernommen.`,4000);location.hash='h-'+nb.id}
   catch(e){console.error(e);toast('PDF konnte nicht gelesen werden.',4000)}}
 
 /* ---------- backup (exchange between the claude.ai page and the offline app) ---------- */
 const okId=s=>/^[a-z0-9]{4,40}$/.test(String(s||''));
-async function exportBackup(){try{await flush();toast('Sicherung wird erstellt…',0);const list=await dlistNb(),out={kladde:1,created:Date.now(),nbs:[],blobs:{}};
+async function exportBackup(){try{await flush();toast('Sicherung wird erstellt…',0);const list=await dlistNb(),out={kladde:1,created:Date.now(),folders:FOLD.list,nbs:[],blobs:{}};
   for(const n of list){const pages=[];for(const pid of n.pages||[]){const pg=await loadPage(n.id,pid);if(!pg)continue;
       for(const r of[pg.bg&&pg.bg.ref,...pg.items.map(i=>i.ref)].filter(Boolean))if(!(r in out.blobs)){const u=await blobUrl(r);if(u){try{const b=await(await fetch(u)).blob();out.blobs[r]='data:'+(b.type||'image/jpeg')+';base64,'+await b64(b)}catch(e){}}}
       pages.push({id:pg.id,paper:pg.paper,w:pg.w,h:pg.h,bg:pg.bg,items:pg.items,strokes:pg.strokes.map(encS)})}
@@ -845,6 +964,7 @@ async function exportBackup(){try{await flush();toast('Sicherung wird erstellt�
 async function importBackup(file){let j;try{j=JSON.parse(await file.text())}catch(e){j=null}if(!j||j.kladde!==1||!Array.isArray(j.nbs)){toast('Diese Datei ist keine Kladde-Sicherung.',4000);return}
   try{toast('Sicherung wird geladen…',0);const blobs=j.blobs&&typeof j.blobs==='object'?j.blobs:{},refMap={},existing=new Map((await dlistNb()).map(n=>[n.id,n]));let add=0,upd=0,skip=0;
     const fix=async r=>{if(!r)return null;if(refMap[r])return refMap[r];const d=blobs[r];if(typeof d!=='string'||!/^data:image\/(png|jpeg|webp|gif);base64,/.test(d))return null;const nr=await putBlob(await(await fetch(d)).blob());refMap[r]=nr;return nr};
+    if(Array.isArray(j.folders)&&j.folders.some(f=>sanF(f)&&!FOLD.list.some(x=>x.id===f.id)))await foldSave(d=>{for(const f of j.folders){const s=sanF(f);if(s&&!d.list.some(x=>x.id===s.id))d.list.push(s)}});
     for(const e of j.nbs){const m=e&&e.meta||{},id=String(m.id||'');if(!okId(id))continue;const ex=existing.get(id);if(ex&&(ex.updated||0)>=(+m.updated||0)){skip++;continue}
       toast(`Lade „${String(m.title||'Heft').slice(0,30)}“…`,0);const pids=[];
       for(const p of Array.isArray(e.pages)?e.pages:[]){const pid=String(p&&p.id||'');if(!okId(pid))continue;
@@ -854,7 +974,7 @@ async function importBackup(file){let j;try{j=JSON.parse(await file.text())}catc
         if(ex){const cur=await dget(pgPath(id,pid));if(cur){pg._parts=cur.parts||1;pg._rev=cur.rev}}
         await W(()=>savePage(id,pg));pids.push(pid)}
       if(ex)for(const pid of ex.pages||[])if(!pids.includes(pid)){const c=await dget(pgPath(id,pid));await delPageDocs(id,pid,c?c.parts||1:1)}
-      const meta={kind:'nb',rev:uid(),id,title:String(m.title||'Heft').slice(0,60),color:safeCol(m.color),paper:PAPERS.some(x=>x[0]===m.paper)?m.paper:'lined',pages:pids,created:+m.created||Date.now(),updated:+m.updated||Date.now(),thumb:typeof m.thumb==='string'&&m.thumb.startsWith('data:image/')?m.thumb:''};
+      const meta={kind:'nb',rev:uid(),id,title:String(m.title||'Heft').slice(0,60),color:safeCol(m.color),paper:PAPERS.some(x=>x[0]===m.paper)?m.paper:'lined',folder:fid(m.folder),pages:pids,created:+m.created||Date.now(),updated:+m.updated||Date.now(),thumb:typeof m.thumb==='string'&&m.thumb.startsWith('data:image/')?m.thumb:''};
       await W(()=>dset(nbPath(id),meta));ex?upd++:add++}
     await refreshShelf();toast(`Sicherung geladen: ${add} neu, ${upd} aktualisiert${skip?`, ${skip} hier schon aktuell`:''}.`,5000)}
   catch(e){console.error(e);toast('Sicherung konnte nicht geladen werden.',4000)}}
@@ -882,7 +1002,7 @@ async function boot(){applyTheme();buildTools();
   await initStore();updClaudeUI();
   $('#sync').textContent=ST.kind==='db'?'Im Claude-Konto gespeichert':ST.kind==='idb'?'Nur in diesem Browser gespeichert':'Speichern nicht möglich';
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.view==='ed')reRenderAll()});
-  await refreshShelf();route()}
+  await loadFolders();await refreshShelf();route()}
 boot();
 }
 </script>
